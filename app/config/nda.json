@@ -1,0 +1,76 @@
+{
+  "doc_type": "nda",
+  "label": "Non-Disclosure Agreement",
+  "version": "1.0",
+  "template_file": "nda.j2",
+  "fields": [
+    {
+      "id": "disclosing_party_name",
+      "label": "Disclosing Party Name",
+      "question": "What is the full legal name of the Disclosing Party (the party sharing confidential information)?",
+      "type": "string",
+      "required": true,
+      "placeholder": "e.g. Acme Technologies Ltd",
+      "validation": { "min_length": 2, "max_length": 200, "pattern": null }
+    },
+    {
+      "id": "disclosing_party_address",
+      "label": "Disclosing Party Address",
+      "question": "What is the registered address of the Disclosing Party?",
+      "type": "string",
+      "required": true,
+      "placeholder": "e.g. 100 Tech Park, London, EC2A 4BQ",
+      "validation": { "min_length": 10, "max_length": 250, "pattern": null }
+    },
+    {
+      "id": "receiving_party_name",
+      "label": "Receiving Party Name",
+      "question": "What is the full legal name of the Receiving Party?",
+      "type": "string",
+      "required": true,
+      "placeholder": "e.g. Beta Consulting Group Ltd",
+      "validation": { "min_length": 2, "max_length": 200, "pattern": null }
+    },
+    {
+      "id": "receiving_party_address",
+      "label": "Receiving Party Address",
+      "question": "What is the registered address of the Receiving Party?",
+      "type": "string",
+      "required": true,
+      "placeholder": "e.g. 55 Business Square, Manchester, M1 2AB",
+      "validation": { "min_length": 10, "max_length": 250, "pattern": null }
+    },
+    {
+      "id": "purpose",
+      "label": "Purpose of Disclosure",
+      "question": "What is the specific purpose for which confidential information will be shared?",
+      "type": "string",
+      "required": true,
+      "placeholder": "e.g. Evaluation of a potential software development partnership",
+      "validation": { "min_length": 10, "max_length": 500, "pattern": null }
+    },
+    {
+      "id": "duration",
+      "label": "Duration of Confidentiality",
+      "question": "How long should the confidentiality obligations remain in force from the date of signing?",
+      "type": "string",
+      "required": true,
+      "placeholder": "e.g. 2 years",
+      "validation": { "min_length": 2, "max_length": 60, "pattern": null }
+    },
+    {
+      "id": "governing_law",
+      "label": "Governing Law",
+      "question": "Which jurisdiction's law should govern this agreement?",
+      "type": "string",
+      "required": true,
+      "placeholder": "e.g. England and Wales",
+      "validation": { "min_length": 3, "max_length": 100, "pattern": null }
+    }
+  ],
+  "post_generation_rules": [
+    "no_legal_advice_present",
+    "all_required_fields_populated",
+    "no_placeholder_tokens_remaining"
+  ]
+}

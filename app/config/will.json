@@ -1,0 +1,144 @@
+{
+  "doc_type": "will",
+  "label": "Last Will and Testament",
+  "version": "1.0",
+  "template_file": "will.j2",
+  "fields": [
+    {
+      "id": "testator_full_name",
+      "label": "Full Legal Name",
+      "question": "What is your full legal name as it appears on official documents?",
+      "type": "string",
+      "required": true,
+      "placeholder": "e.g. John Michael Smith",
+      "validation": {
+        "min_length": 3,
+        "max_length": 120,
+        "pattern": null
+      }
+    },
+    {
+      "id": "testator_dob",
+      "label": "Date of Birth",
+      "question": "What is your date of birth?",
+      "type": "date_string",
+      "required": true,
+      "placeholder": "e.g. 15 March 1970",
+      "validation": {
+        "min_length": 4,
+        "max_length": 60,
+        "pattern": null
+      }
+    },
+    {
+      "id": "testator_address",
+      "label": "Residential Address",
+      "question": "What is your full current residential address, including postcode?",
+      "type": "string",
+      "required": true,
+      "placeholder": "e.g. 12 Oak Street, London, EC1A 1BB",
+      "validation": {
+        "min_length": 10,
+        "max_length": 250,
+        "pattern": null
+      }
+    },
+    {
+      "id": "executor_name",
+      "label": "Executor Full Name",
+      "question": "Who do you wish to appoint as your executor — the person responsible for carrying out the instructions in your Will?",
+      "type": "string",
+      "required": true,
+      "placeholder": "e.g. Jane Elizabeth Smith",
+      "validation": {
+        "min_length": 3,
+        "max_length": 120,
+        "pattern": null
+      }
+    },
+    {
+      "id": "executor_relationship",
+      "label": "Executor Relationship",
+      "question": "What is your relationship to the executor?",
+      "type": "string",
+      "required": true,
+      "placeholder": "e.g. spouse, sibling, close friend",
+      "validation": {
+        "min_length": 2,
+        "max_length": 80,
+        "pattern": null
+      }
+    },
+    {
+      "id": "executor_address",
+      "label": "Executor Address",
+      "question": "What is the executor's current address?",
+      "type": "string",
+      "required": true,
+      "placeholder": "e.g. 45 Maple Avenue, Manchester, M1 1AA",
+      "validation": {
+        "min_length": 10,
+        "max_length": 250,
+        "pattern": null
+      }
+    },
+    {
+      "id": "beneficiaries",
+      "label": "Beneficiaries",
+      "question": "Who are your beneficiaries and what percentage of your estate should each person receive? All shares must total 100%.\n\nPlease list each beneficiary on a new line in the format: Name (relationship) — X%",
+      "type": "beneficiary_list",
+      "required": true,
+      "placeholder": "e.g.\nJane Smith (spouse) — 60%\nTom Smith (son) — 40%",
+      "validation": {
+        "min_length": 5,
+        "max_length": 1000,
+        "shares_must_total_100": true
+      }
+    },
+    {
+      "id": "specific_bequests",
+      "label": "Specific Bequests",
+      "question": "Do you wish to leave any specific items or sums of money to particular individuals? If not, please type 'none'.",
+      "type": "string",
+      "required": false,
+      "placeholder": "e.g. My Rolex Submariner watch to my son Tom Smith. £5,000 to my friend Sarah Jones.",
+      "validation": {
+        "min_length": 0,
+        "max_length": 2000,
+        "pattern": null
+      }
+    },
+    {
+      "id": "minor_children_guardian",
+      "label": "Guardian for Minor Children",
+      "question": "Do you have any minor children (under 18)? If yes, who should be appointed as their guardian in the event of your death? If not applicable, type 'N/A'.",
+      "type": "string",
+      "required": false,
+      "placeholder": "e.g. Sarah Jones (my sister), 22 Birch Road, Leeds, LS1 2AB — or — N/A",
+      "validation": {
+        "min_length": 0,
+        "max_length": 300,
+        "pattern": null
+      }
+    },
+    {
+      "id": "funeral_wishes",
+      "label": "Funeral Wishes",
+      "question": "Do you have any specific funeral or burial wishes you would like to record? (e.g. burial or cremation preference, religious service). Type 'none' if not applicable.",
+      "type": "string",
+      "required": false,
+      "placeholder": "e.g. I wish to be cremated and have my ashes scattered at sea.",
+      "validation": {
+        "min_length": 0,
+        "max_length": 1000,
+        "pattern": null
+      }
+    }
+  ],
+  "post_generation_rules": [
+    "shares_sum_to_100",
+    "no_legal_advice_present",
+    "all_required_fields_populated",
+    "no_placeholder_tokens_remaining"
+  ]
+}

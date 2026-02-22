@@ -1,0 +1,156 @@
+LAST WILL AND TESTAMENT
+
+════════════════════════════════════════════════════════════════
+
+I, {{ testator_full_name }}, born on {{ testator_dob }}, of
+{{ testator_address }},
+being of sound mind, memory and understanding, do hereby make,
+publish and declare this to be my Last Will and Testament,
+hereby revoking all former Wills, Codicils and testamentary
+dispositions previously made by me.
+
+════════════════════════════════════════════════════════════════
+
+ARTICLE I — APPOINTMENT OF EXECUTOR
+
+1.1  I hereby appoint {{ executor_name }}, my {{ executor_relationship }},
+     of {{ executor_address }}, as the sole Executor of this my Will
+     ("the Executor").
+
+1.2  If {{ executor_name }} shall predecease me, or be unable or unwilling
+     to act, I authorise the Court to appoint a suitable replacement
+     Executor on such terms as it shall think fit.
+
+1.3  My Executor shall have full power and authority to administer
+     my estate, including the power to sell, mortgage, lease or
+     otherwise deal with any part of my estate as they shall think fit.
+
+════════════════════════════════════════════════════════════════
+
+ARTICLE II — PAYMENT OF DEBTS AND EXPENSES
+
+2.1  I direct my Executor to pay, as soon as practicable after my
+     death, all my just debts, funeral and testamentary expenses,
+     and the costs of administering my estate.
+
+════════════════════════════════════════════════════════════════
+{% if specific_bequests and specific_bequests.strip().lower() not in ['none', 'n/a', ''] %}
+
+ARTICLE III — SPECIFIC BEQUESTS
+
+3.1  I give, bequeath and devise the following specific gifts:
+
+{{ specific_bequests }}
+
+3.2  If any specific legatee shall predecease me, the relevant bequest
+     shall fall into and form part of my residuary estate.
+
+════════════════════════════════════════════════════════════════
+{% endif %}
+
+ARTICLE {{ 'IV' if specific_bequests and specific_bequests.strip().lower() not in ['none', 'n/a', ''] else 'III' }} — RESIDUARY ESTATE
+
+{{ 'IV' if specific_bequests and specific_bequests.strip().lower() not in ['none', 'n/a', ''] else 'III' }}.1  I give, bequeath and devise the remainder and residue of my
+     estate, both real and personal, of whatsoever nature and
+     wheresoever situate (my "Residuary Estate"), subject to payment
+     of my debts, funeral and testamentary expenses, as follows:
+
+{{ beneficiaries }}
+
+{{ 'IV' if specific_bequests and specific_bequests.strip().lower() not in ['none', 'n/a', ''] else 'III' }}.2  If any residuary beneficiary shall predecease me and leave no
+     surviving issue, their share shall accrue to the remaining
+     residuary beneficiaries in proportion to their respective shares.
+
+════════════════════════════════════════════════════════════════
+{% if minor_children_guardian and minor_children_guardian.strip().upper() not in ['N/A', 'NA', ''] %}
+
+ARTICLE {{ 'V' if specific_bequests and specific_bequests.strip().lower() not in ['none', 'n/a', ''] else 'IV' }} — GUARDIANSHIP
+
+{{ 'V' if specific_bequests and specific_bequests.strip().lower() not in ['none', 'n/a', ''] else 'IV' }}.1  In the event of my death, I nominate and appoint:
+
+     {{ minor_children_guardian }}
+
+     as guardian of my minor children. I request that any Court
+     having jurisdiction give due weight to this nomination.
+
+════════════════════════════════════════════════════════════════
+{% endif %}
+{% if funeral_wishes and funeral_wishes.strip().lower() not in ['none', 'n/a', ''] %}
+
+ARTICLE {{ 'VI' if specific_bequests and minor_children_guardian and specific_bequests.strip().lower() not in ['none','n/a',''] and minor_children_guardian.strip().upper() not in ['N/A','NA',''] else 'V' }} — FUNERAL AND BURIAL WISHES
+
+I express the following wishes regarding my funeral and burial,
+which I request but do not legally require my Executor to observe:
+
+{{ funeral_wishes }}
+
+════════════════════════════════════════════════════════════════
+{% endif %}
+
+ARTICLE — GENERAL PROVISIONS
+
+(a) Governing Law: This Will shall be construed and take effect
+    in accordance with the law of England and Wales.
+
+(b) Severability: If any provision of this Will shall be found
+    invalid, illegal or unenforceable, the remaining provisions
+    shall continue in full force and effect.
+
+(c) Interpretation: Words in the singular shall include the
+    plural and vice versa. Headings are for convenience only.
+
+════════════════════════════════════════════════════════════════
+
+IN WITNESS WHEREOF, I the said {{ testator_full_name }} have
+hereunto set my hand to this my Last Will and Testament, this
+_____ day of ________________________, 20___.
+
+
+Signed by the above-named Testator:
+
+Signature:  ___________________________________
+
+Full Name:  {{ testator_full_name }}
+
+════════════════════════════════════════════════════════════════
+
+ATTESTATION CLAUSE
+
+The foregoing instrument was signed, published and declared
+by the above-named Testator as their Last Will and Testament,
+in our presence, and we, at their request and in their presence,
+and in the presence of each other, have subscribed our names
+as witnesses thereto, believing the said Testator to be of
+sound mind and memory at the time of signing.
+
+Witness 1:
+
+Signature:    ___________________________________
+Full Name:    ___________________________________
+Address:      ___________________________________
+              ___________________________________
+Date:         ___________________________________
+
+
+Witness 2:
+
+Signature:    ___________________________________
+Full Name:    ___________________________________
+Address:      ___________________________________
+              ___________________________________
+Date:         ___________________________________
+
+════════════════════════════════════════════════════════════════
+
+DOCUMENT METADATA
+Generated:    {{ generated_at }}
+Session ID:   {{ session_id }}
+Doc Type:     will / v1.0
+
+⚠️  IMPORTANT NOTICE: This document is a DRAFT generated for
+    review purposes only. It has NOT been reviewed by a qualified
+    solicitor. This document is NOT legally valid until it has
+    been reviewed, amended if necessary, and executed in the
+    presence of two independent witnesses and a solicitor in
+    accordance with the Wills Act 1837 (as amended). This system
+    does not provide legal advice.
