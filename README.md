@@ -36,7 +36,7 @@ $env:GROQ_API_KEY = "sk-ant-your-key-here"
 
 To set it permanently so you don't have to do this every session:
 ```powershell
-[System.Environment]::SetEnvironmentVariable("ANTHROPIC_API_KEY", "sk-ant-your-key-here", "User")
+[System.Environment]::SetEnvironmentVariable("GROQ_API_KEY", "sk-ant-your-key-here", "User")
 ```
 
 ### 3. Start the server
