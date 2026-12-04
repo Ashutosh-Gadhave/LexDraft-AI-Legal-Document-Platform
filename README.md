@@ -31,7 +31,7 @@ pip install -r requirements.txt
 ### 2. Set your API key (PowerShell syntax — NOT `export`)
 
 ```powershell
-$env:ANTHROPIC_API_KEY = "sk-ant-your-key-here"
+$env:GROQ_API_KEY = "sk-ant-your-key-here"
 ```
 
 To set it permanently so you don't have to do this every session:
