@@ -2,7 +2,7 @@
 fastapi==0.115.0
 uvicorn[standard]==0.30.6
 openai>=1.40.0        # Groq uses OpenAI-compatible API — one package covers both
-jinja2==3.1.4
+jinja2==3.1.6
 pydantic>=2.7.0,<2.10.0
 pydantic-settings>=2.4.0,<2.6.0
 python-dotenv==1.0.1
